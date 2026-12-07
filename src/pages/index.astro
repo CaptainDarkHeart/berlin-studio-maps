@@ -346,6 +346,7 @@ html.light .hours-bar .daylight-window{background:rgba(0,0,0,0.08)}
 </div>
 </div>
 <script>
+import { initDonerEgg, isDonerSearch } from '../lib/doner-egg';
 let isDark = document.documentElement.classList.contains('dark');
 let tileLayer: any = null, themeAuto = true;
 let studios: any[] = [], activeFilters = new Set<string>(), selectedArea = '', selectedStudio: number | null = null, markers: Record<number, any> = {}, sunTimes: any = null, searchQuery = '', mapBoundsActive = false;
@@ -451,8 +452,9 @@ function passesFilter(s: any){
   return true;
 }
 
+let donerEgg: ReturnType<typeof initDonerEgg> | null = null;
 function applyFilters(){
-  studios.forEach(s=>{if(passesFilter(s))markers[s.id].addTo(map);else map.removeLayer(markers[s.id])});
+  studios.forEach(s=>{if(passesFilter(s)&&!donerEgg?.active())markers[s.id].addTo(map);else map.removeLayer(markers[s.id])});
   renderList();
   const fb=document.getElementById('shelf-filter-btn');
   if(fb){const hasF=activeFilters.size>0||selectedArea;fb.classList.toggle('has-filters',!!hasF);fb.textContent=hasF?`Filter (${activeFilters.size+(selectedArea?1:0)})`:'Filter';}
@@ -635,7 +637,8 @@ function bindEvents(){
       },350);
     }
   }
-  document.getElementById('search-input')!.addEventListener('input',(e: any)=>setSearch(e.target.value));
+  function onSearchInput(e: any){if(isDonerSearch(e.target.value)){setSearch('');e.target.blur();donerEgg?.on();return;}setSearch(e.target.value);}
+  document.getElementById('search-input')!.addEventListener('input',onSearchInput);
   document.getElementById('search-input')!.addEventListener('keydown',(e: any)=>{if(e.key==='Enter'){e.preventDefault();selectFirstResult();}});
   var sc=document.getElementById('search-clear');
   if(sc)sc.addEventListener('click',()=>setSearch(''));
@@ -678,7 +681,7 @@ function bindEvents(){
   if(mArea)mArea.addEventListener('change',(e: any)=>{selectedArea=e.target.value;(document.getElementById('area-filter') as HTMLSelectElement).value=e.target.value;flyToArea(selectedArea);applyFilters()});
   const mSearch=document.getElementById('m-search-input') as HTMLInputElement;
   if(mSearch){
-    mSearch.addEventListener('input',(e: any)=>setSearch(e.target.value));
+    mSearch.addEventListener('input',onSearchInput);
     mSearch.addEventListener('keydown',(e: any)=>{if(e.key==='Enter'){e.preventDefault();mSearch.blur();selectFirstResult();}});
   }
   var mc=document.getElementById('m-search-clear');
@@ -716,6 +719,7 @@ function init(data: any[]){
     renderList();
   });
   renderList();bindEvents();
+  donerEgg=initDonerEgg({map,L,hideStudios:()=>studios.forEach(s=>map.removeLayer(markers[s.id])),showStudios:applyFilters});
   document.getElementById('total-count')!.textContent=String(studios.length);
   const mTot=document.getElementById('m-total-count');if(mTot)mTot.textContent=String(studios.length);
   scheduleTheme();
