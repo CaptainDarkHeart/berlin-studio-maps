@@ -18,6 +18,15 @@ export const DONER_SHOPS = [
   { name: 'Meraba', addr: 'Greifswalder Straße 31, Prenzlauer Berg', lat: 52.53269, lng: 13.42946, note: 'Organic döner with certified Neuland meat.' },
   { name: 'Vöner', addr: 'Boxhagener Straße 56, Friedrichshain', lat: 52.50673, lng: 13.46873, note: 'Vegan döner.' },
   { name: 'Deluxe of Berlin', addr: 'Kiefholzstraße 173, Treptow', lat: 52.46731, lng: 13.48437, note: 'Generous portions.' },
+  { name: 'Imren Grill', addr: 'Karl-Marx-Straße, Neukölln', lat: 52.48209, lng: 13.43385, note: 'By Rathaus Neukölln. Tipped as the best Imren branch.' },
+  { name: 'Nefis Gemüse Kebap', addr: 'Adalbertstraße 6, Kreuzberg', lat: 52.50035, lng: 13.41884, note: 'Gemüse Kebap at Kotti, with more branches on Kottbusser Damm.' },
+  { name: 'Tekbir Döner', addr: 'Skalitzer Straße, Kreuzberg', lat: 52.49892, lng: 13.42167, note: "Skalitzer Straße's reliable döner for decades." },
+  { name: 'Hisar', addr: 'Yorckstraße 49, Schöneberg', lat: 52.49294, lng: 13.36877, note: 'Fresh-food döner by Yorckstraße.' },
+  { name: 'Elbis Döner', addr: 'Berliner Straße 2, Wilmersdorf', lat: 52.48817, lng: 13.33524, note: 'Top pick in a Berliner Kurier döner test.' },
+  { name: 'Saray Döner', addr: 'Warschauer Straße 54, Friedrichshain', lat: 52.50837, lng: 13.45117, note: 'Friedrichshain staple by Warschauer Straße.' },
+  { name: 'Hakiki Döner', addr: 'Schwedenstraße 9B, Gesundbrunnen', lat: 52.55733, lng: 13.37341, note: 'The pick for Wedding and Gesundbrunnen.' },
+  { name: 'Pamfilya', addr: 'Luxemburger Straße 1, Wedding', lat: 52.54621, lng: 13.35847, note: 'Wedding grill house. Sit down for it.' },
+  { name: "Kaya's Best Döner", addr: 'Rudower Straße 13, Buckow', lat: 52.44192, lng: 13.45768, note: 'Hidden away in south Neukölln. Worth the trip.' },
 ];
 
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
