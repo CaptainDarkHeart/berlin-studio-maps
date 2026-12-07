@@ -15,6 +15,15 @@ Query D1 database `berlin-studio-suggestions`
 SELECT * FROM suggestions WHERE status = 'pending' ORDER BY created_at ASC;
 ```
 
+All D1 reads and writes in this runbook go through wrangler (the only D1
+access the headless runner allows), one statement per call:
+
+```sh
+npx wrangler d1 execute berlin-studio-suggestions --remote --json --command "<SQL>"
+```
+
+Do not use Cloudflare MCP tools for D1: they are not in the job's allowlist.
+
 If empty, stop. Nothing to do this run.
 
 ## 2. Fact-check each row
